@@ -37,11 +37,11 @@ android {
 }
 
 dependencies {
-    implementation("androidx.compose.ui:ui:1.6.8")
-    implementation("androidx.compose.foundation:foundation:1.6.8")
-    implementation("androidx.compose.material3:material3:1.2.1") {
-        exclude(group = "androidx.compose.material", module = "material-ripple")
-    }
-    implementation("androidx.compose.material:material-ripple:1.6.8")
+    // 使用官方 BOM 统一管理所有 Compose 库版本，避免内部 ripple 等依赖冲突
+    implementation(platform("androidx.compose:compose-bom:2024.06.00"))
+    
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.foundation:foundation")
+    implementation("androidx.compose.material3:material3")
     implementation("androidx.activity:activity-compose:1.9.0")
 }
