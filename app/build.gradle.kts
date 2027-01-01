@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.xiuxian.npcglass"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.xiuxian.npcglass"
@@ -34,18 +34,17 @@ android {
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.14"
     }
+    packaging {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
+    }
 }
 
 dependencies {
-    // 使用官方 BOM 统一管理所有 Compose 库版本
     implementation(platform("androidx.compose:compose-bom:2024.06.00"))
-    
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.material3:material3")
-    
-    // 强制指定与 BOM 匹配的 material-ripple 版本，解决内部依赖冲突
-    implementation("androidx.compose.material:material-ripple:1.6.8")
-    
-    implementation("androidx.activity:activity-compose:1.9.0")
+    implementation("androidx.activity:activity-compose:1.8.2")
 }
